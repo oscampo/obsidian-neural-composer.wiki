@@ -60,6 +60,6 @@ When you ask a question in the "Vault Chat", the plugin will now perform a two-s
 *   **"Quota Exceeded":** The free tiers are generous but not infinite. If you see this error, you have two options:
     1.  Add credits to your Jina account. For Cohere, wait for a while if you exceeded 10 req/min.
     2.  Go to Settings, set Rerank Provider to **"None"**, and restart. The plugin will revert to standard Hybrid Search (which is still very good!).
-    3.  Install a local reranker (Unlimited & Private)
+    3.  [Install a local reranker (Unlimited & Private)](https://github.com/oscampo/obsidian-neural-composer/wiki/Installing-a-Local-Reranker)
 
 
