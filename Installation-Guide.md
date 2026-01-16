@@ -25,7 +25,7 @@ pip install "lightrag-hku[api]"
 ```
 
 > **💡 Pro Tip (Virtual Environments):**
-> We highly recommend using a virtual environment (`venv`) to keep things clean, though it's optional.
+> We highly recommend using a virtual environment (`venv`) to keep things clean.
 > ```bash
 > python -m venv neural-env
 > source neural-env/bin/activate  # Mac/Linux
@@ -34,20 +34,38 @@ pip install "lightrag-hku[api]"
 > ```
 
 ### 3. Find your "Command Path"
-You will need the absolute path to the executable for the plugin settings.
+You will need the absolute path to the executable to tell the plugin where the brain lives.
 
-**For Mac/Linux:**
-*   Run `which lightrag-server` in the terminal.
-
-**For Windows (Try these in order):**
+#### 🪟 For Windows
 1.  **Option A (Fastest):** Run `where lightrag-server` in Command Prompt.
 2.  **Option B (Brute Force):** If Option A fails, search your entire drive. Open Command Prompt and run:
     ```cmd
     dir /s /b C:\lightrag-server.exe
     ```
-    *   *Note:* This scans the entire C: drive and might take a minute.
-    *   *If you installed Python on another drive (e.g., D:), use `dir /s /b D:\lightrag-server.exe` instead.*
-    *   Copy the full path that looks like `...\Scripts\lightrag-server.exe`.
+    *   *Note:* This scans the entire C: drive. If you installed Python on another drive (e.g., D:), use `dir /s /b D:\lightrag-server.exe`.
+    *   Copy the full path (e.g., `C:\...\Scripts\lightrag-server.exe`).
+
+#### 🐧 For Linux / Mac (Critical for Virtual Envs)
+Obsidian often doesn't "see" your virtual environment when it starts.
+
+*   **Scenario A: Global Install (No venv):**
+    Run `which lightrag-server` in your terminal and copy the path.
+
+*   **Scenario B: Virtual Environment (Recommended):**
+    You must create a small **wrapper script** to help Obsidian activate the environment.
+    
+    1.  Create a file named `launch_lightrag.sh` (e.g., in your home folder).
+    2.  Paste this content (edit the path to match your venv):
+        ```bash
+        #!/bin/bash
+        # Activate your virtual environment
+        source /home/YOUR_USER/path/to/neural-env/bin/activate
+        
+        # Run the server passing all arguments
+        lightrag-server "$@"
+        ```
+    3.  Make it executable: `chmod +x launch_lightrag.sh`
+    4.  **Copy the path to this script** (e.g., `/home/user/launch_lightrag.sh`). This is what you will put in the plugin settings.
 
 ---
 
@@ -84,13 +102,14 @@ If you prefer not to use BRAT, you can install it manually.
 
 ## 🔌 Step 3: Connecting the Wires
 
-1.  Open **Settings Neural Composer**.
+1.  Open **Settings > Neural Composer**.
 2.  **Providers:** Enter your API Key (Gemini, OpenAI, or Ollama).
 3.  **Neural Backend (LightRAG):**
-    *   **LightRAG Command Path:** Paste the path to your executable (from Step 1).
-    *   **Graph Data Directory:** **Leave this as is!** By default, the plugin creates a portable `.neural_memory` folder inside your Vault. This keeps your brain synced with your notes.
+    *   **LightRAG Command Path:** Paste the path from Step 1 (either the `.exe` on Windows or the `.sh` script on Linux).
+    *   **Graph Data Directory:** **Leave this blank!** (Recommended).
+        *   *By default, the plugin creates a portable `.neural_memory` folder inside your Vault. This keeps your graph synced with your notes.*
     *   **Auto-start:** Toggle this **ON**.
-4.  **Summary Language:** Enter your notes' language (e.g., Spanish, German, etc.).
+4.  **Summary Language:** Enter your notes' language (e.g., "Spanish", "English").
 
 ---
 
