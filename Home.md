@@ -1,31 +1,49 @@
-# 🧠 Neural Composer Documentation
+# Neural Composer Wiki
 
-Welcome to the official knowledge base for **Neural Composer**.
-This plugin connects Obsidian to **LightRAG**, transforming your static notes into a dynamic **Knowledge Graph** that you can talk to.
+Welcome to the Neural Composer wiki. This is the best place to go deeper than the README.
 
-Here you will find guides ranging from basic installation to advanced local AI tuning.
-
----
-
-## 📚 User Guide
-
-### 🚀 **Getting Started**
-*   **[[Installation Guide]]**: Prerequisites (Python), installing the server, and activating the plugin.
-*   **[[Your First Ingestion]]**: How to feed your notes into the graph.
-
-### 🎮 **Visualizing & Managing**
-*   **[[The Native Graph Manager]]**: How to use the 2D/3D explorer, search for concepts, and edit/merge nodes directly in Obsidian.
-
-### ⚙️ **Advanced Configuration**
-*   **[[Custom Ontology]]**: Teach the graph your specific categories (e.g., *Project, Spell, Experiment*) instead of generic ones.
-*   **[[Precision Reranking]]**: Set up Jina AI or Local Rerankers to filter noise and improve accuracy.
-*   **[[Performance Tuning & Troubleshooting]]**: **⚠️ Read this if you have errors.** How to handle Rate Limits (Gemini/OpenAI), large PDF ingestion, and common bugs.
+**Neural Composer** is an Obsidian plugin that builds a knowledge graph of your vault using [LightRAG](https://github.com/HKUDS/LightRAG), then lets you chat with it using any major AI provider. It goes beyond keyword or vector search by following the _relationships_ between your ideas.
 
 ---
 
-## 🆘 Need more help?
+## Pages
 
-*   Found a bug? [Open an Issue](https://github.com/oscampo/obsidian-neural-composer/issues) in the repository.
-*   Want to see the code? Go back to the [Main Repository](https://github.com/oscampo/obsidian-neural-composer).
+### Getting started
 
-> *"Stop searching for keywords. Start talking to your knowledge."*
+| Page | What's inside |
+| :--- | :--- |
+| [Installation](Installation) | Prerequisites, Python setup, plugin install, first-run checklist |
+| [Providers Guide](Providers-Guide) | Per-provider setup: API keys, recommended models, known quirks |
+| [Configuration](Configuration) | Every settings tab explained in detail |
+
+### Features
+
+| Page | What's inside |
+| :--- | :--- |
+| [Features](Features) | Chat, Document Status, Graph Visualization, Vault Sync, Reranking, MCP Tools |
+| [MCP Tools](MCP-Tools) | Connecting Claude Desktop and other MCP clients to your vault graph |
+| [Custom Ontology](Custom-Ontology) | Teaching the graph your domain's entity types (v1.4 and v1.5+) |
+| [Reranking](Reranking) | Improving retrieval quality with Jina AI, Cohere, or a local reranker |
+| [Remote Server](Remote-Server) | Running LightRAG on a NAS, VPS, or Docker container |
+
+### Support
+
+| Page | What's inside |
+| :--- | :--- |
+| [Troubleshooting](Troubleshooting) | Fixes for the most common problems |
+
+---
+
+## Releases
+
+Download the latest version from the [Releases page](https://github.com/oscampo/obsidian-neural-composer/releases).
+
+The changelog for each version is attached to its release. v1.3.x introduced Vault Sync, Document Status tracking, Knowledge Graph Visualization, and MCP Tools.
+
+---
+
+## Quick links
+
+- [GitHub repository](https://github.com/oscampo/obsidian-neural-composer)
+- [Report an issue](https://github.com/oscampo/obsidian-neural-composer/issues)
+- [LightRAG upstream](https://github.com/HKUDS/LightRAG)
